@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Football Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- LOGIN GATE -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-badge">Admin</div>
+      <h1>Football Quiz</h1>
+      <p>Enter the admin password to manage the leaderboard and quiz settings.</p>
+      <input type="password" id="admin-pass" placeholder="Password">
+      <div id="login-err" class="login-err" style="display:none">Incorrect password.</div>
+      <button id="login-btn">Enter dashboard</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="dashboard" style="display:none">
+
+    <div id="dash-loading" style="display:none;align-items:center;justify-content:center;min-height:60vh;gap:12px;color:#5C5A4F;font-size:14px;">
+      <div class="dash-spinner"></div> Loading data…
+    </div>
+
+    <div id="dash-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-eyebrow">Football quiz</span>
+        <h1>Admin dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <a href="../" class="ghost-btn">View site →</a>
+        <button class="ghost-btn" id="logout-btn">Log out</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="leaderboard">Leaderboard</button>
+      <button class="tab-btn" data-tab="settings">Quiz settings</button>
+    </nav>
+
+    <!-- OVERVIEW TAB -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Games played</span>
+          <span class="stat-num" id="stat-games">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Unique players</span>
+          <span class="stat-num" id="stat-players">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Average score</span>
+          <span class="stat-num" id="stat-avg">0%</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Top score</span>
+          <span class="stat-num" id="stat-top">0</span>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>Quiz status</h2>
+        <div class="status-row">
+          <div>
+            <p class="status-label" id="status-label">Open to players</p>
+            <p class="status-sub" id="status-sub">Players can start the quiz right now.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="lock-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>Recent results</h2>
+        <div id="recent-list"><p class="empty-state">No games played yet.</p></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD TAB -->
+    <section class="tab-panel" id="tab-leaderboard">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h2>Leaderboard entries</h2>
+          <div class="panel-actions">
+            <button class="ghost-btn small" id="export-btn">Export CSV</button>
+            <button class="danger-btn small" id="clear-lb-btn">Clear all</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="lb-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Score</th>
+                <th>%</th>
+                <th>Category</th>
+                <th>Difficulty</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="lb-table-body"></tbody>
+          </table>
+          <p class="empty-state" id="lb-empty" style="display:none">No leaderboard entries yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS TAB -->
+    <section class="tab-panel" id="tab-settings">
+      <div class="panel-card">
+        <h2>Quiz configuration</h2>
+        <p class="panel-sub">Changes apply immediately to all new games.</p>
+
+        <div class="settings-grid">
+          <div class="field-group">
+            <label>Number of questions</label>
+            <input type="number" id="set-numq" min="4" max="20" step="1">
+            <span class="field-hint">Split roughly 60% MCQ / 40% open-ended.</span>
+          </div>
+
+          <div class="field-group">
+            <label>MCQ timer (seconds)</label>
+            <input type="number" id="set-mcq-timer" min="5" max="120" step="5">
+          </div>
+
+          <div class="field-group">
+            <label>Open-ended timer (seconds)</label>
+            <input type="number" id="set-open-timer" min="10" max="180" step="5">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Lock message</label>
+          <input type="text" id="set-lock-msg" placeholder="Shown to players when the quiz is closed">
+        </div>
+
+        <div class="settings-actions">
+          <button class="primary-btn" id="save-settings-btn">Save settings</button>
+          <span class="save-confirm" id="save-confirm" style="display:none">Saved ✓</span>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>Change admin password</h2>
+        <p class="panel-sub">Stored locally in this browser only.</p>
+        <div class="settings-grid">
+          <div class="field-group">
+            <label>New password</label>
+            <input type="password" id="new-pass" placeholder="Enter a new password">
+          </div>
+        </div>
+        <div class="settings-actions">
+          <button class="primary-btn" id="save-pass-btn">Update password</button>
+          <span class="save-confirm" id="pass-confirm" style="display:none">Updated ✓</span>
+        </div>
+      </div>
+
+      <div class="panel-card danger-zone">
+        <h2>Danger zone</h2>
+        <p class="panel-sub">These actions cannot be undone.</p>
+        <div class="danger-row">
+          <div>
+            <p class="status-label">Reset all settings</p>
+            <p class="status-sub">Restores timers and question count to defaults.</p>
+          </div>
+          <button class="danger-btn" id="reset-settings-btn">Reset</button>
+        </div>
+        <div class="danger-row">
+          <div>
+            <p class="status-label">Wipe leaderboard</p>
+            <p class="status-sub">Deletes every recorded score permanently.</p>
+          </div>
+          <button class="danger-btn" id="wipe-lb-btn">Wipe</button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /dash-content -->
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

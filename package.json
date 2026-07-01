@@ -1,0 +1,9 @@
+{
+  "name": "football-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered football quiz using Groq, hosted on Vercel with a shared leaderboard via Vercel KV.",
+  "dependencies": {
+    "@vercel/kv": "^2.0.0"
+  }
+}

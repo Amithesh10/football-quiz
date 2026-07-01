@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Quiz — by Amithesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- HOME SCREEN -->
+    <div id="screen-home" class="screen active">
+
+      <header class="masthead">
+        <div class="masthead-line"></div>
+        <div class="masthead-row">
+          <span class="eyebrow">Matchday programme</span>
+          <span class="eyebrow">Est. by Amithesh</span>
+        </div>
+        <h1 class="title">Football<br>Quiz</h1>
+        <p class="subtitle">FIFA &amp; UEFA trivia. Ten questions, a running clock, and an AI judge for the tricky ones.</p>
+        <div class="masthead-line"></div>
+      </header>
+
+      <div class="card form-card">
+        <div class="field-group">
+          <label for="player-name">Your name</label>
+          <input type="text" id="player-name" placeholder="e.g. Amithesh" maxlength="20">
+        </div>
+
+        <div class="field-group">
+          <label>Category</label>
+          <div class="chip-row" id="cat-row">
+            <button class="chip sel" data-val="General">General</button>
+            <button class="chip" data-val="World Cup">World Cup</button>
+            <button class="chip" data-val="UEFA">UEFA</button>
+            <button class="chip" data-val="Players">Players</button>
+            <button class="chip" data-val="Clubs">Clubs</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Difficulty</label>
+          <div class="chip-row" id="diff-row">
+            <button class="chip sel" data-val="Easy">Easy</button>
+            <button class="chip" data-val="Medium">Medium</button>
+            <button class="chip" data-val="Hard">Hard</button>
+          </div>
+        </div>
+
+        <div id="home-err" class="err-msg" style="display:none"></div>
+
+        <button class="kickoff-btn" id="start-btn">
+          <span>Kick off</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="note">10 questions · 6 multiple choice · 4 open-ended, judged by AI</p>
+      </div>
+
+      <div class="card lb-preview">
+        <div class="lb-card-head">
+          <h2 class="section-label">League table</h2>
+          <span class="lb-count" id="lb-count">0 played</span>
+        </div>
+        <div id="lb-preview-list"><p class="empty-lb">No results yet. Be the first name on the board.</p></div>
+      </div>
+
+      <a href="admin/" class="admin-link">Admin →</a>
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <div id="screen-loading" class="screen">
+      <div class="loading-wrap">
+        <div class="pitch-spinner">
+          <div class="ball"></div>
+        </div>
+        <p id="loading-msg">Drawing up the questions…</p>
+        <p class="loading-sub">A few seconds while the AI sets the pitch</p>
+      </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="screen-quiz" class="screen">
+      <div class="quiz-wrap">
+
+        <div class="quiz-header">
+          <div class="quiz-meta">
+            <span class="q-counter" id="q-counter">Q1 / 10</span>
+            <span class="player-tag" id="player-tag"></span>
+          </div>
+          <div class="score-pill" id="score-live">0 pts</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+
+        <div class="card q-card">
+          <div class="q-card-head">
+            <span class="q-num" id="q-num">01</span>
+            <span class="q-type-tag" id="q-type-tag">Multiple choice</span>
+          </div>
+          <div class="q-text" id="q-text"></div>
+        </div>
+
+        <div class="timer-row" id="timer-row">
+          <span class="timer-num" id="timer-num">30</span>
+          <div class="timer-track">
+            <div class="timer-fill" id="timer-fill"></div>
+          </div>
+        </div>
+
+        <div id="mcq-section" style="display:none">
+          <div class="mcq-opts" id="mcq-opts"></div>
+        </div>
+
+        <div id="open-section" style="display:none">
+          <textarea id="open-ans" placeholder="Type your answer here…"></textarea>
+          <button class="kickoff-btn full" id="submit-open">Submit answer</button>
+        </div>
+
+        <div id="feedback-area" style="display:none">
+          <div class="feedback-card" id="feedback-card">
+            <div class="feedback-label" id="feedback-label"></div>
+            <div id="feedback-body"></div>
+          </div>
+          <button class="next-btn" id="next-btn">Next <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+
+        <div id="eval-spinner" style="display:none">
+          <div class="eval-loading">
+            <div class="mini-spinner"></div>
+            <span>Judging your answer…</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div id="screen-results" class="screen">
+      <div class="results-wrap">
+
+        <div class="fulltime-banner">
+          <span>Full time</span>
+        </div>
+
+        <div class="score-hero">
+          <div class="score-ring">
+            <span class="score-pct" id="res-pct">0%</span>
+            <span class="score-sub" id="res-frac">0/100 pts</span>
+          </div>
+          <h2 id="res-msg">Well played!</h2>
+          <p id="res-player-label" class="res-player"></p>
+          <p id="res-detail" class="res-detail"></p>
+        </div>
+
+        <div class="card breakdown-card">
+          <h3 class="section-label">Match stats</h3>
+          <div class="bk-row"><span>Correct</span><span class="bk-val green" id="bk-correct">0</span></div>
+          <div class="bk-row"><span>Partial credit</span><span class="bk-val amber" id="bk-partial">0</span></div>
+          <div class="bk-row"><span>Incorrect</span><span class="bk-val red" id="bk-wrong">0</span></div>
+          <div class="bk-row"><span>Category</span><span class="bk-val" id="bk-cat">General</span></div>
+          <div class="bk-row"><span>Difficulty</span><span class="bk-val" id="bk-diff">Easy</span></div>
+        </div>
+
+        <div class="card lb-card">
+          <h3 class="section-label">League table</h3>
+          <div id="lb-list"></div>
+        </div>
+
+        <div class="action-row">
+          <button class="secondary-btn" onclick="goHome()">Back to home</button>
+          <button class="kickoff-btn" onclick="playAgain()"><span>Play again</span></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
